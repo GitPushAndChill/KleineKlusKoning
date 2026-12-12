@@ -10,7 +10,11 @@ const populateHomeGallery = () => {
         return;
     }
 
-    const imageModules = import.meta.glob("../images/projects/*.{jpg,jpeg,png,webp,avif}", {
+    const imageModules = import.meta.glob([
+        "../images/projects/*.{jpg,jpeg,png,webp,avif}",
+        "!../images/projects/douchekraan-hoofddorp-1.png",
+        "!../images/projects/douchekraan-hoofddorp-3.png"
+    ], {
         eager: true,
         import: "default"
     });
